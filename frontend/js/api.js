@@ -27,15 +27,15 @@ async function addMeme(title, category, rating) {
     throw new Error(error.message || "Не удалось добавить мем");
   }
   return response.json();
-  //
-  async function deleteMeme(id) {
-    const response = await fetch(`${API_URL}/${id}`, {
-      method: "DELETE",
-    });
+}
+//
+async function deleteMeme(id) {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "DELETE",
+  });
 
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || "Не удалось удалить мем");
-    }
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.message || "Не удалось удалить мем");
   }
 }
